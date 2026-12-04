@@ -1,0 +1,130 @@
+/* Geometry lives in variables so the slabs, the line and the packet always agree. */
+.path-stage {
+  --slab: 120px;
+  --gap: 28px;
+  --plane-w: calc(var(--slab) * 6 + var(--gap) * 5); /* 860px */
+
+  position: relative;
+  height: 470px;
+  perspective: 1500px; /* how strong the 3D effect is: smaller = more dramatic */
+}
+
+/* A flat strip that holds the slabs, then gets tilted as one piece. */
+.path-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  gap: var(--gap);
+  width: var(--plane-w);
+  height: var(--slab);
+  transform: translate(-50%, -50%) rotateX(62deg) rotateZ(-34deg) scale(0.74);
+  transform-style: preserve-3d; /* children keep their own depth instead of being flattened */
+}
+
+/* ---- Slab: one glass card. Colours come from three variables set per tone. ---- */
+.slab {
+  --border: rgb(255 255 255 / 0.2);
+  --fill: rgb(255 255 255 / 0.12);
+  --glow: transparent;
+  --label: rgb(255 255 255 / 0.7);
+
+  box-sizing: border-box;
+  flex: none;
+  width: var(--slab);
+  height: var(--slab);
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--fill), rgb(255 255 255 / 0.02));
+  box-shadow:
+    0 30px 40px -12px rgb(0 0 0 / 0.65),
+    0 0 40px var(--glow),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 22px;
+}
+
+.slab[data-tone='coral'] {
+  --border: color-mix(in srgb, var(--color-coral) 55%, transparent);
+  --fill: color-mix(in srgb, var(--color-coral) 16%, transparent);
+  --glow: color-mix(in srgb, var(--color-coral) 18%, transparent);
+  --label: var(--color-coral);
+}
+
+.slab[data-tone='teal'] {
+  --border: color-mix(in srgb, var(--color-teal) 50%, transparent);
+  --fill: color-mix(in srgb, var(--color-teal) 15%, transparent);
+  --glow: color-mix(in srgb, var(--color-teal) 16%, transparent);
+  --label: var(--color-teal);
+}
+
+/* ---- The amber line the packet rides on, lifted above the slabs ---- */
+.path-line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-amber) 14%,
+    var(--color-amber) 86%,
+    transparent
+  );
+  box-shadow: 0 0 22px color-mix(in srgb, var(--color-amber) 85%, transparent);
+  transform: translateZ(26px);
+}
+
+/* ---- The packet: a track the full width of the plane, and a dot that slides along it ---- */
+.path-track {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 0;
+  transform: translateZ(34px); /* a little above the line */
+}
+
+.packet {
+  position: absolute;
+  top: -8px;
+  left: -8px; /* centre the 16px dot on its starting point */
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffd39a;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--color-amber) 35%, transparent),
+    0 0 28px 6px color-mix(in srgb, var(--color-amber) 90%, transparent);
+  animation: packet-travel 5.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes packet-travel {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--plane-w));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet {
+    animation: none;
+    opacity: 1;
+    transform: translateX(calc(var(--plane-w) / 2));
+  }
+}
