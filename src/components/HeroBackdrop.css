@@ -1,0 +1,23 @@
+/* Two glows (amber behind the 3D scene, teal as a counterweight) painted over the page colour. */
+.hero-glow {
+  background:
+    radial-gradient(
+      900px 520px at 72% 42%,
+      color-mix(in srgb, var(--color-amber) 11%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      760px 520px at 12% 95%,
+      color-mix(in srgb, var(--color-teal) 7%, transparent),
+      transparent 60%
+    );
+}
+
+/* A 64px grid made from two 1px lines, faded out toward the edges with a mask. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 60% 45%, #000 0%, transparent 72%);
+}
