@@ -1,0 +1,29 @@
+/* Single source of truth for the look. Values come from the approved canvas.
+   Tailwind v4 turns every --color-*, --font-* and --radius-* here into utility
+   classes (bg-panel, text-muted, font-display, rounded-card). */
+@theme {
+  --color-bg: #08090c;
+  --color-panel: #0f1318;
+  --color-panel-2: #161b22;
+  --color-border: #232a33;
+  --color-border-strong: #2c343f;
+  --color-text: #e8edf2;
+  --color-muted: #8b97a5;
+  --color-faint: #5d6978;
+  --color-amber: #ffb454; /* the request packet and the running code line */
+  --color-teal: #4fd1c5; /* pass, healthy */
+  --color-coral: #ff6b5b; /* rejected, blocked */
+  --color-on-amber: #1a1206; /* text colour on amber surfaces */
+
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-card: 16px;
+  --radius-tile: 12px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-quick: 150ms;
+  --duration-medium: 400ms;
+  --duration-slow: 900ms;
+}
