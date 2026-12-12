@@ -44,3 +44,13 @@
     }
   }
 }
+
+/* Height of the fixed top bar. Pages that sit under it add this much top padding. */
+:root {
+  --nav-h: 68px;
+}
+@media (min-width: 48rem) {
+  :root {
+    --nav-h: 79px;
+  }
+}
