@@ -1,6 +1,5 @@
 import { HeroBackdrop } from '@/components/HeroBackdrop'
 import { HeroCopy } from '@/components/HeroCopy'
-import { NavBar } from '@/components/NavBar'
 import { PathScene } from '@/components/PathScene'
 import { RequestTicker } from '@/components/RequestTicker'
 import { StopLegend } from '@/components/StopLegend'
@@ -8,9 +7,8 @@ import { scrollToId } from '@/design/scroll'
 
 export function HeroPage() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-bg text-text">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-bg pt-(--nav-h) text-text">
       <HeroBackdrop />
-      <NavBar />
 
       <main className="relative mx-auto flex w-full max-w-[1312px] flex-1 flex-wrap items-center gap-x-12 gap-y-6 px-5 pt-6 pb-10 md:px-16">
         <HeroCopy
