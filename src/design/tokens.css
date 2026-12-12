@@ -37,4 +37,10 @@
       opacity: 1;
     }
   }
+  --animate-ticker: ticker 45s linear infinite;
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
