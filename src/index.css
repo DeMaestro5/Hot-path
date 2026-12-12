@@ -3,6 +3,7 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 @import './design/tokens.css';
+@import 'lenis/dist/lenis.css';
 
 @layer base {
   html {

@@ -4,12 +4,7 @@ import { NavBar } from '@/components/NavBar'
 import { PathScene } from '@/components/PathScene'
 import { RequestTicker } from '@/components/RequestTicker'
 import { StopLegend } from '@/components/StopLegend'
-import { prefersReducedMotion } from '@/design/motion'
-
-// Placeholder targets until the spine and labs exist: scroll to a section with this id if it is on the page.
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-}
+import { scrollToId } from '@/design/scroll'
 
 export function HeroPage() {
   return (

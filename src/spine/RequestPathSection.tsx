@@ -1,8 +1,9 @@
+import { ChapterCard } from '@/components/ChapterCard'
 import { ChapterHeading } from '@/components/ChapterHeading'
 import { SpineRail } from '@/components/SpineRail'
 import { StopCard } from '@/components/StopCard'
 import { StopPreview } from '@/components/StopPreview'
-import { spineStops } from '@/lib/spine'
+import { chapterCards, spineStops } from '@/lib/spine'
 
 export function RequestPathSection() {
   return (
@@ -25,6 +26,11 @@ export function RequestPathSection() {
           <SpineRail />
           {spineStops.map((stop) => (
             <StopCard key={stop.id} stop={stop} preview={<StopPreview preview={stop.preview} />} />
+          ))}
+        </div>
+        <div id="labs" role="group" aria-label="More chapters" className="flex flex-wrap gap-4">
+          {chapterCards.map((card) => (
+            <ChapterCard key={card.eyebrow} {...card} />
           ))}
         </div>
       </div>
